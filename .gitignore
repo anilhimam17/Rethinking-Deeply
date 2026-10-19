@@ -1,2 +1,5 @@
 # Ignore reference notebooks
 comp_notebooks
+
+# Ignore Environment vars
+.env
