@@ -7,7 +7,11 @@ authors = [
     { name = "Godugu Anil Himam", email = "anilhimamg@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "dotenv>=0.9.9",
+    "ipykernel>=7.4.0",
+    "kagglehub>=1.0.2",
+]
 
 [project.scripts]
 rethinking-deeply = "rethinking_deeply:main"
@@ -15,3 +19,20 @@ rethinking-deeply = "rethinking_deeply:main"
 [build-system]
 requires = ["uv_build>=0.12.15,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.ruff]
+exclude = [
+    ".git",
+    ".ipynb_checkpoints",
+    ".venv",
+    ".vscode",
+    "build",
+    "dist",
+    "site-packages",
+    "venv"
+]
+
+line-length=90
+indent-width=4
+
+ignore=["I"]
