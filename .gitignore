@@ -3,3 +3,9 @@ comp_notebooks
 
 # Ignore Environment vars
 .env
+
+# Ignore Log Traces
+traces
+
+# Ignore library caches
+__pycache__
