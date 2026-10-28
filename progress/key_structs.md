@@ -1,8 +1,34 @@
+## Task Results
+- Produced when evaluation has been completed on a given task.
 ```python
 class TaskResult(adk_eval_core.models.base.BaseTaskResult)
-|  TaskResult(task_id: 'str | None' = None, instance_id: 'str | None' = None, error: 'str | None' = None, trace_json_path: 'str | None' = None, *, resolved: bool = False, status: str = 'SUCCESS', duration_seconds: Annotated[float, Ge(ge=0.0)] = 0.0, cost_usd: Annotated[float, Ge(ge=0.0)] = 0.0, total_tokens: Annotated[int, Ge(ge=0)] = 0, total_llm_calls: Annotated[int, Ge(ge=0)] = 0, error_message: str | None = None, trace_path: str | None = None, metadata: dict[str, typing.Any] = <factory>, repo: str = '', agent_patch: str = '', test_output: str = '', test_exit_code: int = 0, trace: Any = None, tool_calls: int = 0, task_index: int | None = None, **data: Any) -> None
+TaskResult(
+    task_id: 'str | None' = None, 
+    instance_id: 'str | None' = None, 
+    error: 'str | None' = None, 
+    trace_json_path: 'str | None' = None, 
+    *, 
+    resolved: bool = False, 
+    status: str = 'SUCCESS', 
+    duration_seconds: Annotated[float, Ge(ge=0.0)] = 0.0, 
+    cost_usd: Annotated[float, Ge(ge=0.0)] = 0.0, 
+    total_tokens: Annotated[int, Ge(ge=0)] = 0, 
+    total_llm_calls: Annotated[int, Ge(ge=0)] = 0, 
+    error_message: str | None = None, 
+    trace_path: str | None = None, 
+    metadata: dict[str, typing.Any] = <factory>, 
+    repo: str = '', 
+    agent_patch: str = '', 
+    test_output: str = '', 
+    test_exit_code: int = 0, 
+    trace: Any = None, 
+    tool_calls: int = 0, 
+    task_index: int | None = None,
+    **data: Any
+) -> None
 ```
 
+## Eval Config (self expl.)
 ```python
 class EvalConfig(builtins.object)
 EvalConfig(
