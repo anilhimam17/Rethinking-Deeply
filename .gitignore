@@ -12,3 +12,6 @@ experiment_logs
 
 # Ignore library caches
 __pycache__
+
+# Ignore analysis logs
+analysis_logs
