@@ -28,6 +28,6 @@ def traverse_zipfile(zipfile_path: Path) -> None:
     total_size = 0
     for file_info in infos:
         total_size += file_info.file_size
-        file_name = Path(file_info.filename).stem
+        file_name = Path(file_info.filename).name
         print(f"{file_name} @ {file_info.file_size}")
     print(f"\n\nTotal Size: {total_size}")
