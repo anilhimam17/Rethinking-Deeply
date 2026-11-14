@@ -3,47 +3,106 @@ construct a python structure for the log traces generated from an
 experiment post run.
 """
 
+import json
+
 from dataclasses import dataclass
+from .trace_utilities import extract_model_name
+
+
+def _format_block(name: str, fields: dict[str, object]) -> str:
+    """Formats a struct as an indented block, indenting multi-line field values under their key."""
+    lines = [f"{name}("]
+    for key, value in fields.items():
+        value_lines = str(value).splitlines() or [""]
+        lines.append(f"  {key}: {value_lines[0]}")
+        lines.extend(f"  {line}" for line in value_lines[1:])
+    lines.append(")")
+    return "\n".join(lines)
 
 
 # ====================== Utility Structures for Sub-Dicts in a Trace ======================
 
 @dataclass
-class ToolCalls:
-    """This class provides a python container for the tool calls."""
-    tool_call_id: str
-    function_name: str
-    arguments: str
-    extra: dict
+class Extra:
+    """This class provides a python container for the extra args in each turn."""
+    elapsed_s: float
+    author: str
+    event_type: str | None = None
+    tool_name: str | None = None
 
     def __str__(self) -> str:
-        """Provides a string representation for the ToolCalls class."""
-        representation_str = (
-            "ToolCalls(\n"
-            f"  tool_call_id: {self.tool_call_id}\n"
-            f"  function_name: {self.function_name}\n"
-            f"  arguments: {self.arguments}\n"
-            f"  extra: {self.extra}\n"
-            ")"
+        """Provides a string representation for the extra args called in a turn."""
+        fields: dict[str, object] = {
+            "author": self.author,
+            "elapsed_s": self.elapsed_s,
+        }
+        if self.event_type:
+            fields["event_type"] = self.event_type
+        if self.tool_name:
+            fields["tool_name"] = self.tool_name
+        return _format_block("Extra", fields)
+
+    @classmethod
+    def from_dict(cls, extra_dict: dict) -> 'Extra':
+        """Reconstructs the Extra object from the dict."""
+        return Extra(
+            author=extra_dict["author"],
+            elapsed_s=extra_dict["elapsed_s"],
+            event_type=extra_dict.get("event_type"),
+            tool_name=extra_dict.get("tool_name")
         )
-        return representation_str
+
+
+@dataclass
+class ToolCall:
+    """This class provides a python container for the toolcall made by the agent."""
+    tool_call_id: str
+    function_name: str
+    arguments: dict
+    extra: Extra
+
+    def __str__(self) -> str:
+        """Provides a string representation for the ToolCall class."""
+        return _format_block("ToolCall", {
+            "tool_call_id": self.tool_call_id,
+            "function_name": self.function_name,
+            "arguments": self.arguments,
+            "extra": self.extra,
+        })
+
+    @classmethod
+    def from_dict(cls, tool_call_dict: dict) -> 'ToolCall':
+        """Reconstructs the ToolClass object from dict."""
+        extra_dict = tool_call_dict["extra"]
+
+        return ToolCall(
+            tool_call_id=tool_call_dict["tool_call_id"],
+            function_name=tool_call_dict["function_name"],
+            arguments=tool_call_dict["arguments"],
+            extra=Extra.from_dict(extra_dict=extra_dict)
+        )
 
 
 @dataclass
 class Observation:
     """This class provides a python container for the observations."""
-    content: str
-    extra: dict
+    content: dict
+    extra: Extra
 
     def __str__(self) -> str:
         """Provides a string representation for the Observation class."""
-        representation_str = (
-            "Observation(\n"
-            f"  content: {self.content}\n"
-            f"  extra: {self.extra}\n"
-            ")"
+        return _format_block("Observation", {
+            "content": self.content,
+            "extra": self.extra,
+        })
+
+    @classmethod
+    def from_dict(cls, observation_dict: dict) -> 'Observation':
+        "Reconstructs the Observation object from dict."
+        return Observation(
+            content=json.loads(observation_dict["content"]),
+            extra=Extra.from_dict(extra_dict=observation_dict["extra"])
         )
-        return representation_str
 
 
 @dataclass
@@ -56,15 +115,12 @@ class Metrics:
 
     def __str__(self) -> str:
         """Provides a string representation for the Metrics class."""
-        representation_str = (
-            "Metrics(\n"
-            f"  prompt_tokens: {self.prompt_tokens}\n"
-            f"  completion_tokens: {self.completion_tokens}\n"
-            f"  cached_tokens: {self.cached_tokens}\n"
-            f"  total_tokens: {self.total_tokens}\n"
-            ")"
-        )
-        return representation_str
+        return _format_block("Metrics", {
+            "prompt_tokens": self.prompt_tokens,
+            "completion_tokens": self.completion_tokens,
+            "cached_tokens": self.cached_tokens,
+            "total_tokens": self.total_tokens,
+        })
 
 
 # ====================== Main Structures compling a Log Traces per Task / Step ======================
@@ -72,55 +128,55 @@ class Metrics:
 
 @dataclass
 class LogStruct:
-    """This class provides a python container for log traces."""
+    """This class provides a python container for a single step in log trace."""
     task_id: str
     step_id: int
     source: str
     message: str | None
     model_name: str | None
-    toolcalls: ToolCalls | None
+    toolcall: ToolCall | None
     observation: Observation | None
     metrics: Metrics | None
     llm_call_count: int | None
-    extra: dict
+    extra: Extra
 
     def __str__(self) -> str:
         """Provides a string representation for the LogStruct class."""
-        representation_str = (
-            "LogStruct(\n"
-            f"  task_id: {self.task_id}\n"
-            f"  step_id: {self.step_id}\n"
-            f"  source: {self.source}\n"
-            f"  message: {self.message}\n"
-            f"  model_name: {self.model_name}\n"
-            f"  toolcalls: {self.toolcalls}\n"
-            f"  observation: {self.observation}\n"
-            f"  metrics: {self.metrics}\n"
-            f"  llm_call_count: {self.llm_call_count}\n"
-            f"  extra: {self.extra}\n"
-            ")"
-        )
-        return representation_str
+        return _format_block("LogStruct", {
+            "task_id": self.task_id,
+            "step_id": self.step_id,
+            "source": self.source,
+            "message": self.message,
+            "model_name": self.model_name,
+            "toolcall": self.toolcall,
+            "observation": self.observation,
+            "metrics": self.metrics,
+            "llm_call_count": self.llm_call_count,
+            "extra": self.extra,
+        })
 
     @classmethod
     def from_dict(cls, json_dict: dict, task_id: str) -> 'LogStruct':
         """Constructs the LogStruct instance from JSON dict."""
         
         # Safe access for all the conditional properties 
-        model_name_parsed = json_dict.get("model_name", None)
+        model_name_raw = json_dict.get("model_name", None)
+        model_name_parsed = (
+            extract_model_name(model_name_raw=model_name_raw)
+            if model_name_raw else None
+        )
         message_parsed = json_dict.get("message", None)
         llm_call_count_parsed = json_dict.get("llm_call_count", None)
 
-        raw_tool_calls = json_dict.get("tool_calls", None)
+        raw_tool_call = json_dict.get("tool_calls", None)
         tool_calls_parsed = (
-            ToolCalls(**raw_tool_calls[0])
-            if raw_tool_calls is not None
-            else None
+            ToolCall.from_dict(tool_call_dict=raw_tool_call[0])
+            if raw_tool_call else None
         )
 
         raw_observation = json_dict.get("observation", None)
         observation_parsed = (
-            Observation(**raw_observation)
+            Observation.from_dict(observation_dict=raw_observation)
             if raw_observation is not None
             else None
         )
@@ -138,11 +194,11 @@ class LogStruct:
             source=json_dict["source"],
             message=message_parsed,
             model_name=model_name_parsed,
-            toolcalls=tool_calls_parsed,
+            toolcall=tool_calls_parsed,
             observation=observation_parsed,
             metrics=metrics_parsed,
             llm_call_count=llm_call_count_parsed,
-            extra=json_dict["extra"]
+            extra=Extra.from_dict(extra_dict=json_dict["extra"])
         )
 
 
