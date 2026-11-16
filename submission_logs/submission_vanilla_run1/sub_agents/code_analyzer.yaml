@@ -1,0 +1,10 @@
+name: code_analyzer_agent
+description: Analyzes repository source files to locate the root causes for a problem.
+model: gemma-4-31b-it-qat-w4a16-ct
+adapter: null
+instruction: !include '../prompts/analyzer.md'
+tools:
+- run_command
+- read_file
+- get_status
+generate_content_config: !include '../configs/sampling.yaml'
