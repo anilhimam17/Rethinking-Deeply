@@ -13,6 +13,7 @@ dependencies = [
     "kagglehub>=1.0.2",
     "pandas>=3.1.0",
     "pyarrow>=26.0.0",
+    "pyyaml>=6.0.3",
     "seaborn>=0.13.2",
 ]
 
@@ -22,6 +23,9 @@ rethinking-deeply = "rethinking_deeply:main"
 [build-system]
 requires = ["uv_build>=0.12.15,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.ruff]
 exclude = [
@@ -38,4 +42,11 @@ exclude = [
 line-length=90
 indent-width=4
 
+[tool.ruff.lint]
 ignore=["I"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.5",
+]
