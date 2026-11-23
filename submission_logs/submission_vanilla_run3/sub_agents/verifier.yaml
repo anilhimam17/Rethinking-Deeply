@@ -1,0 +1,9 @@
+name: code_verifier_agent
+description: Runs the reproduction script and the existing tests against the current
+  patch and reports what failed.
+model: gemma-4-31b-it-qat-w4a16-ct
+adapter: null
+instruction: !include '../prompts/verifier.md'
+tools:
+- run_command
+generate_content_config: !include '../configs/verifier_sampling.yaml'
