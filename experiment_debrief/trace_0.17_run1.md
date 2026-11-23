@@ -23,7 +23,10 @@ Numbers come from `notebooks/experiment_analyzer.ipynb` run on `EXPERIMENT = "0.
   The parent comparison therefore changed **two** variables: thinking budget and session time
   (section 7).
 - `progress/experiment_runs.md` also lists "Max Time: 7" for this run and needs the same correction.
-- Unknown: whether the zip uploaded for LB 0.17 had 7 or 8 minutes.
+- ~~Unknown: whether the zip uploaded for LB 0.17 had 7 or 8 minutes.~~ **Resolved 2026-11-22:**
+  the re-downloaded zip is byte-identical to the archive and has **7 minutes**. Its
+  `eval_config.yaml` was edited after this local run finished, so the LB ran 7 minutes and these
+  traces ran 8. See section 9 of the `0.17_run4` debrief.
 
 ## 1. Headlines
 
