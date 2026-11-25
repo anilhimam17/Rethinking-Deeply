@@ -15,3 +15,5 @@ __pycache__
 
 # Ignore analysis logs
 analysis_logs
+# Ignore adapter weights (rebuild with tuning/build_zero_adapter.py or from Drive)
+*.safetensors
