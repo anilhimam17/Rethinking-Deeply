@@ -87,7 +87,7 @@ real GitHub issues, SWE-bench style.
 | `traces/traces_<name>_run<N>/trace_<task>.json` | Full agent trajectories (steps, tool calls, observations, token metrics) |
 | `src/rethinking_deeply/` | Trace parsing (`trace_structs.py`) and analysis (`trace_analysis.py`, `trace_utilities.py`) |
 | `notebooks/` | Analysis notebooks |
-| `config_analysis/` | Written debriefs per experiment |
+| `experiment_debrief/` | Written debriefs per experiment |
 | `progress/` | Harness reference, tuning notes, and `fix_backlog.md` (open bugs, check here first) |
 
 - `traces/`, `experiment_logs/`, `analysis_logs/` and `.env` are gitignored. `.env` holds

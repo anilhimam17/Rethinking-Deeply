@@ -17,3 +17,4 @@ __pycache__
 analysis_logs
 # Ignore adapter weights (rebuild with tuning/build_zero_adapter.py or from Drive)
 *.safetensors
+submission_zips/
