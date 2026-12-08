@@ -78,7 +78,7 @@ The value side is thin. Run7's eighth minute converted **one** task (rich_4079) 
 
 ## Notebook audit: numbers correct, labels and cross-run cells mislead
 
-Every count and mean in `notebooks/experiment_analyzer.ipynb` that was recomputed from the raw parquet and traces matches: resolved 21, patch 25, gold-touching 23, submitted 24, paired flips +3/−4 with p = 1.0, per-repo p = 0.688 for rich, mode shift, error table, compactions and timing ([audit][a]). There are no errors or stale outputs. The problems are definitions and cross-run cells. Items for `progress/fix_backlog.md`:
+Every count and mean in `notebooks/experiment_analyzer.ipynb` that was recomputed from the raw parquet and traces matches: resolved 21, patch 25, gold-touching 23, submitted 24, paired flips +3/−4 with p = 1.0, per-repo p = 0.688 for rich, mode shift, error table, compactions and timing ([audit][a]). There are no errors or stale outputs. The problems are definitions and cross-run cells. Analyzer issues found (left unfixed when the project closed):
 
 1. **`_termination` hides clock cut-offs on resolved tasks.** The harness writes the timeout error only on failures, so clock-cut resolves become `ended_no_submit` (Run7: rich_3521, rich_4079; Run4: rich_3676, rich_2725, rich_3067). Headline `session_timeouts 4` should read **6 clock cut-offs** (Run4: 8). Fix: also flag no-submit sessions whose last step is within a few seconds of the cap.
 2. **`_termination` checks `submitted` before `budget_exhausted`** and has no turn-budget or test-timeout state: rich_3777 (empty submit after 60/60 calls) and rich_4075 show as plain `submitted`; rich_3480 and rich_3772 (hidden tests exit 124) show as plain `right_file_wrong_fix`. Add `tool_budget` and `test_timeout` states.
