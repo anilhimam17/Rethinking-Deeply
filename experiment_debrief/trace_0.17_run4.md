@@ -440,6 +440,6 @@ local paired flips.
      evidence says it will move time, not score, and Run3 already sat at 11.74 h.
 - **Not worth another prompt rule:** `read_file` path merges and `write_file('/tmp/...')`. Three
   rounds of wording have not moved either; together they cost ~31 calls across 129 tasks.
-- **Analyzer fixes (added to `progress/fix_backlog.md`):** experiment and bundle names must match
+- **Analyzer fixes:** experiment and bundle names must match
   (or the notebook must take `bundle_dir`), and `Experiment.trace()` prints `nan` for every
   non-`run_command` call.

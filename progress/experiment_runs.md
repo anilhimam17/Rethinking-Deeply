@@ -72,3 +72,14 @@ about +0.01 to +0.02 in expected final score. A submission still running at the 
 selectable, so V1_run10 goes in as early as possible (up to ~11.3 h plus server start). Every V1 bundle is
 worth about 0.14 on the private board (five public scores average 0.140, SD 0.020; the same zip scored
 0.17 and 0.12), so pick by "finished", not by small LB gaps.
+
+### Final result (finalized private LB)
+- Picks actually selected: `0.17_run1` (public 0.17) and `0.15_run1` (public 0.15). V1_run10 had not finished
+  by the deadline, and an incomplete run cannot be selected, so it never reached the private LB.
+- `0.17_run1` scored **0.17 private** (10/58), the same as its public score. `0.15_run1` scored **0.13 private**
+  (0.15 public). The 0.17 pick set the final rank.
+- **Final: 698th of 7,142 teams, Competition Bronze Medalist** (Kaggle certificate, awarded 2 Dec 2026).
+  Verification removed 96 teams and moved us up 15 places.
+- Provisional board before verification: 713th of 7,238; the bronze cutoff was rank 723 (top 10%), inside the
+  979-team tie at 0.17 (ranks 306–1,284, ordered by submission time).
+- See `reports/Gemma 4 agent winner analysis.md` for context (1st place used a grader exploit; ranks 2–1,284 span 3 tasks).
