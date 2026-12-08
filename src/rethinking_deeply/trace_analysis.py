@@ -5,7 +5,7 @@
 - `Experiment.tasks`: one row per task, harness results joined with trace-derived metrics,
   termination reason, localization against the gold patch, and a failure mode.
 
-Conventions (measured on the traces, see `progress/fix_backlog.md`):
+Conventions (measured on the traces):
 - Tool budget: a call costs budget when its tool is run_command/read_file/edit_file/write_file
   (whoever called it, sub-agents included), it got an observation, and the harness did not
   reject it (BudgetExceeded, or an ADK missing-argument error before the tool ran). This

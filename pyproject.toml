@@ -1,8 +1,10 @@
 [project]
 name = "rethinking-deeply"
 version = "0.1.0"
-description = "A submission for The Gemma4 Developer Agent hackathon on Kaggle."
+description = "Bronze-medal (698/7,142) solution and experiment analysis for the Gemma 4 Developer Agent competition on Kaggle."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Godugu Anil Himam", email = "anilhimamg@gmail.com" }
 ]

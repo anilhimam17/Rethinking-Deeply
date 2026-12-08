@@ -88,7 +88,7 @@ real GitHub issues, SWE-bench style.
 | `src/rethinking_deeply/` | Trace parsing (`trace_structs.py`) and analysis (`trace_analysis.py`, `trace_utilities.py`) |
 | `notebooks/` | Analysis notebooks |
 | `experiment_debrief/` | Written debriefs per experiment |
-| `progress/` | Harness reference, tuning notes, and `fix_backlog.md` (open bugs, check here first) |
+| `progress/` | Harness reference and `experiment_runs.md` (every run, its changes and its scores) |
 
 - `traces/`, `experiment_logs/`, `analysis_logs/` and `.env` are gitignored. `.env` holds
   secrets: do not print or commit it.
