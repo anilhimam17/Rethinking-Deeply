@@ -1,6 +1,8 @@
 # Rethinking-Deeply
 This repository compiles all the files and resources that secured a bronze medal 🥉, top 10% (698/7142) rank on `Google DeepMind - Gemma 4 Agent Developer Competition on Kaggle`.
 
+Detailed Technical Report 📝: [paper](https://drive.google.com/file/d/1MXCeGy5CfF9ip_c-CVbApauuS3_k-tod/view?usp=sharing)
+
 ## Competition Description
 The goal of the competition as on Kaggle was the following:
 > Today's best coding agents rely on massive API models running in the cloud. What if every developer could rely on an autonomous agent equally capable offline, on consumer hardware?
